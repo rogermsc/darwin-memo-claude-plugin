@@ -1,0 +1,33 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate manifest and hook JSON shapes
+        run: python3 tests/validate_shapes.py
+
+      - name: Byte-compile every Python script
+        run: python3 -m py_compile hooks/*.py mcp/launch.py tests/*.py
+
+      - name: Install darwin-memo
+        # PyPI first (the documented install path). The git+https fallback
+        # pins the sha that v0.5.0 was cut from, so this job stays
+        # deterministic even if the PyPI release is mid-publish.
+        run: >
+          pip install "darwin-memo>=0.5.0" ||
+          pip install "darwin-memo @ git+https://github.com/rogermsc/darwin-memo@d7fb5b753d9caf73a85f8084c9527f612dadd7a2"
+
+      - name: Smoke test the three hooks end to end
+        run: python3 tests/smoke.py

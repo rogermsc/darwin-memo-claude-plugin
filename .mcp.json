@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "darwin-memo": {
+      "command": "python3",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/mcp/launch.py"
+      ]
+    }
+  }
+}

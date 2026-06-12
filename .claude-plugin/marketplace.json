@@ -1,0 +1,27 @@
+{
+  "name": "darwin-memo",
+  "description": "Marketplace for the darwin-memo Claude Code plugin. This repository is the marketplace and the plugin.",
+  "owner": {
+    "name": "rogermsc"
+  },
+  "plugins": [
+    {
+      "name": "darwin-memo",
+      "source": "./",
+      "description": "Outcome-settled lesson store for Claude Code: lessons consulted at session start, deterministic outcome signals captured during the session, the session ticket settled at session end.",
+      "author": {
+        "name": "rogermsc"
+      },
+      "repository": "https://github.com/rogermsc/darwin-memo-claude-plugin",
+      "license": "MIT",
+      "keywords": [
+        "memory",
+        "lessons",
+        "darwin-memo",
+        "outcome-settled",
+        "selection",
+        "mcp"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "darwin-memo",
+  "version": "0.1.0",
+  "description": "Outcome-settled lesson store for Claude Code: lessons consulted at session start, deterministic outcome signals captured during the session, the session ticket settled at session end.",
+  "author": {
+    "name": "rogermsc",
+    "url": "https://github.com/rogermsc"
+  },
+  "repository": "https://github.com/rogermsc/darwin-memo-claude-plugin",
+  "homepage": "https://github.com/rogermsc/darwin-memo",
+  "license": "MIT",
+  "keywords": [
+    "memory",
+    "lessons",
+    "darwin-memo",
+    "outcome-settled",
+    "selection",
+    "mcp"
+  ]
+}
